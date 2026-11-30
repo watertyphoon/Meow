@@ -1,7 +1,9 @@
 #include "/public/read.h" // IWYU pragma: keep
 #include <vector>         // IWYU pragma: keep
+#include "poker.h"
 using namespace std;
 
 int main() {
-	cout << "Hello World!" << endl;
+	Card card("SPADES", 10);
+	card.print_card();
 }
