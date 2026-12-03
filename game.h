@@ -7,7 +7,7 @@ class Game {
 		int turn_count{};
 		std::vector<Card> cards_dealt{};
 	public:
-		std::vector<int>hand_calc(std::vector<Card> hand);
+		std::string hand_calc(std::vector<Card> hand);
 		void run();
 };
 

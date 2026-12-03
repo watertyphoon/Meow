@@ -1,5 +1,8 @@
 #include "game.h"
 
-void dummy() {
-	std::cout << "hello" << std::endl;
+std::string Game::hand_calc(std::vector<Card> hand) {
+}
+
+void Game::run() {
+
 }
