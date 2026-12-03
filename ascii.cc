@@ -36,7 +36,6 @@ void Cat::print(string ch) {
 	cout << endl;
 }
 
-void print_interface() {
-
+string Cat::get_name() {
+	return chara;
 }
-

@@ -11,9 +11,9 @@ class Cat {
 		Cat();
 		Cat(string new_chara);
 		void print(string ch);
+		string get_name();
 };
 
-
-void print_interface();
+//void print_interface();
 
 
