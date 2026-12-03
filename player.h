@@ -1,3 +1,4 @@
+#pragma once
 #include "poker.h"
 
 class Player {
