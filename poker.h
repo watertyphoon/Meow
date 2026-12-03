@@ -23,5 +23,6 @@ class Card {
 		void set_value(int new_value);
 		std::string is_facecard();
 		std::string get_symbol();
-		void print_card();
+		void draw();
+		void print_card(int y, int x);
 };

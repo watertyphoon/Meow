@@ -39,3 +39,6 @@ void Cat::print(string ch) {
 string Cat::get_name() {
 	return chara;
 }
+void Cat::set_name(string new_name) {
+	chara = new_name;
+}
