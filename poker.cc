@@ -71,21 +71,68 @@ std::string Card::get_symbol() {
 		return "\u2666";
 	}
 }
-void Card::print_card() {
+void Card::draw() {
+	int temp = rand()%4;
+	if(temp == 0) {
+		suit = "SPADES";
+	}
+	else if(temp == 1) {
+		suit = "CLUBS";
+	}
+	else if(temp == 2) {
+		suit = "HEARTS";
+	}
+	else if(temp == 3) {
+		suit = "DIAMONDS";
+	}
+	value = ((rand() % 13) + 2);
+	this->define_color();
+}
+void Card::print_card(int y, int x) {
+	std::string space = "     ";
+	std::string bottom = "_____";
+
 	if(value == 10) {
-		std::cout << "_________" << std::endl;
+		std::string space = "   ";
+		std::string bottom = "____";
+	}
+
+	movecursor(y,x);
+	std::cout << "_______";
+	movecursor(y+1,x);
+	std::cout << "|" << this->is_facecard() << space << this->get_symbol() << "|";
+	movecursor(y+2,x);
+	std::cout << "|     |";
+	movecursor(y+3,x);
+	std::cout << "|     |";
+	movecursor(y+4,x);
+	std::cout << "|     |";
+	movecursor(y+5,x);
+	std::cout << "|" << this->get_symbol() << bottom << this->is_facecard() << "|";
+	std::cout << std::flush;
+
+	/*if(value == 10) {
+		movecursor(y,x);
+		std::cout << "_________\n";
+		movecursor(y,x+1);
 		std::cout << "|"<< this->is_facecard() << "    " << this->get_symbol() << "|" << std::endl;
 		std::cout << "|       |" << std::endl;
 		std::cout << "|       |" << std::endl;
 		std::cout << "|       |" << std::endl;
-		std::cout << "|"<< this->get_symbol() << "____"<< this->is_facecard() <<"|" << std::endl;
+		std::cout << "|"<< this->get_symbol() << "____"<< this->is_facecard() <<"|";
 	}
 	else {
-		std::cout << "_________" << std::endl;
-		std::cout << "|"<< this->is_facecard() << "     " << this->get_symbol() << "|" << std::endl;
+		movecursor(y,x);
+		std::cout << "_________\n";
+		movecursor(y+1,x);
+		std::cout << "|"<< this->is_facecard() << "     " << this->get_symbol() << "|\n";
+		movecursor(y+2,x);
 		std::cout << "|       |" << std::endl;
+		movecursor(y+3,x);
 		std::cout << "|       |" << std::endl;
+		movecursor(y+4,x);
 		std::cout << "|       |" << std::endl;
-		std::cout << "|"<< this->get_symbol() << "_____"<< this->is_facecard() <<"|" << std::endl;
-	}
+		movecursor(y+5,x);
+		std::cout << "|"<< this->get_symbol() << "_____"<< this->is_facecard() <<"|";
+	}*/
 }
