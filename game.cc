@@ -1,4 +1,5 @@
 #include "game.h"
+#include "bridges.h"
 #include <cstdlib>
 
 std::string Game::hand_calc(std::vector<Card> hand) {
@@ -178,4 +179,9 @@ void Game::run() {
 	cout << endl;
 	show_cursor(true);
 	set_raw_mode(false);
+
+
+	//----------- BRDIGES 
+	visualize(20,"Mythic_Bozo", "594511890341", players);
+
 }

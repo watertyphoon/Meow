@@ -23,9 +23,9 @@ using namespace bridges;
 
 
 
-void visualize(int assignment, const std::string& username, const std::string API, std::vector<Player>& players) { 
 
-	//std::vector<int> Cat;
+void visualize(int assignment, const std::string& username, const std::string API, std::vector<Player>& players) { //Function call: takes the player object at the end to get teh amount of tuna each player starts with
+
 	Graph Cat = createCatPokerGraph(); //yoinked from Jakes Code: will allow us to get the cat we are currently on and its neighbors to make a little "linked list"	
 	if (Cat.vertices.empty()) return;
 	Bridges bridges(assignment, username, API);
@@ -39,6 +39,7 @@ void visualize(int assignment, const std::string& username, const std::string AP
 	for (int i = 0; i < Cat.vertices.size(); i++) { 
 		//CAT 1:
 		std::string Cat_Name = Cat.vertices.at(i).name;
+		traverse.addVertex(Cat_Name); //this adds the vertex (DO NOT DELETE THIS OR NO NODES WILL BE ADDED)
 		//------------------------------ Stringsteam so I cant print Cat newline Tuna: #### //StackOverflow bs
 		std::stringstream ss;
 		ss << Cat_Name << "\nTuna: " << players.at(i).get_tuna();
